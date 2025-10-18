@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>✨ शुभ दीपावली ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold:#ffcc33;
+      --orange:#ff8a00;
+      --deep:#0a0a1a;
+      --pink:#ff3e8d;
+      --light:#fff7e6;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      background:radial-gradient(circle at 50% 20%,#1a1a2e,#0a0a1a 80%);
+      font-family:'Poppins',sans-serif;
+      color:#fff7e6;
+      overflow:hidden;
+    }
+
+    /* Intro Page */
+    .intro-page{
+      position:fixed;
+      top:0;left:0;width:100%;height:100%;
+      background:radial-gradient(circle at 50% 30%,#2b1e08,#0a0a1a 90%);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;
+      transition:opacity 1s ease;
+      z-index:10;
+    }
+    .intro-page.hidden{opacity:0;pointer-events:none;}
+    .intro-text{
+      font-family:'Baloo 2',cursive;
+      font-size:60px;
+      color:var(--gold);
+      text-shadow:0 0 30px rgba(255,200,0,0.7);
+      animation:glow 3s ease-in-out infinite alternate;
+    }
+    .sub-text{
+      margin-top:15px;
+      font-size:24px;
+      color:#ffdca6;
+      animation:floatText 4s ease-in-out infinite alternate;
+    }
+    @keyframes floatText{
+      from{transform:translateY(0)}
+      to{transform:translateY(-10px)}
+    }
+    .continue-btn{
+      margin-top:40px;
+      background:linear-gradient(90deg,var(--orange),var(--gold));
+      border:none;
+      padding:16px 36px;
+      font-size:20px;
+      border-radius:14px;
+      color:#1a1a1a;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 0 25px rgba(255,200,0,0.6);
+      transition:transform 0.3s ease;
+    }
+    .continue-btn:hover{transform:scale(1.1);}
+
+    @keyframes glow{
+      from{text-shadow:0 0 10px #ffcc33,0 0 20px #ffb703;}
+      to{text-shadow:0 0 25px #ffcc33,0 0 60px #ff8a00;}
+    }
+
+    /* Main Page */
+    .main-page{
+      opacity:0;
+      transition:opacity 1.2s ease;
+    }
+    .main-page.visible{opacity:1;}
+
+    a{
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <!-- Intro Page -->
+  <div class="intro-page" id="intro">
+    <div class="intro-text">💫 SUPER WISS YOU 💫 <br>Happy Deepawali</div>
+    <div class="sub-text">आपके और आपके पूरे परिवार को दीपों के पर्व की हार्दिक शुभकामनाएँ!</div>
+    <button class="continue-btn" id="continueBtn"><a href="index1.html"> ✨ Continue ✨ </a> </button>
+  </div>
+
+  
+  <script>
+    const intro=document.getElementById('intro');
+    const main=document.getElementById('main');
+    document.getElementById('continueBtn').onclick=function(){
+      intro.classList.add('hidden');
+      setTimeout(()=>{main.classList.add('visible');},1000);
+    }
+
+    // Floating diyas for main page
+    function createFloatingDiya(){
+      const diya=document.createElement('div');
+      diya.classList.add('floating-diya');
+      diya.style.position='fixed';
+      diya.style.bottom='-100px';
+      diya.style.width='60px';
+      diya.style.height='60px';
+      diya.style.background="url('https://cdn-icons-png.flaticon.com/512/3189/3189869.png') no-repeat center/contain";
+      diya.style.left=Math.random()*100+'vw';
+      diya.style.animation=`floatDiya ${8+Math.random()*5}s linear infinite`;
+      diya.style.opacity='0.8';
+      document.body.appendChild(diya);
+      setTimeout(()=>diya.remove(),12000);
+    }
+    setInterval(createFloatingDiya,2500);
+
+    // Floating Diya keyframes
+    const style=document.createElement('style');
+    style.textContent=`@keyframes floatDiya{0%{transform:translateY(0) scale(0.6);opacity:0.8}50%{opacity:1}100%{transform:translateY(-110vh) scale(1.2);opacity:0}}`;
+    document.head.appendChild(style);
+
+    // Music button
+    const music=document.getElementById('bgmusic');
+    const musicBtn=document.getElementById('musicBtn');
+    let playing=false;
+    musicBtn.onclick=function(){
+      if(!playing){music.play();playing=true;musicBtn.textContent='संगीत बंद करें ✖️';}
+      else{music.pause();playing=false;musicBtn.textContent='संगीत चलाएँ 🎶';}
+    }
+
+    // Share button
+    document.getElementById('shareBtn').onclick=async()=>{
+      const text='✨ शुभ दीपावली ✨\nआप और आपके परिवार को दीपों की रौशनी व खुशियों की वर्षा की हार्दिक शुभकामनाएँ!\n💫 सुपर फैमिली विश — आपका जीवन स्नेह और समृद्धि से सदा रोशन रहे।💫';
+      if(navigator.share){await navigator.share({title:'शुभ दीपावली',text});}
+      else{await navigator.clipboard.writeText(text);alert('संदेश कॉपी हो गया!')} 
+    }
+  </script>
+</body>
+</html>
